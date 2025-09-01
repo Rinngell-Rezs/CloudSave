@@ -1,0 +1,48 @@
+services:
+  cloudsave-backend:
+    hostname: cloudsave-api
+    restart: unless-stopped
+    build: ./backend
+    environment:
+      mongo_URI: "mongodb://cloudmanager:cloudsavepassword@mongo:27017"
+      JWT_SECRET: "supersecret_password"
+      #I know leaving passwords here is a bad praactice, 
+      #but it's just to give full context of the deployment
+      #during the technical test.
+    ports:
+      - "7000:7000"
+    volumes:
+      - ./uploads:/home/rinngell/Projects/blahaj-bay/playground/backend/uploads
+
+  cloudsave-frontend:
+    hostname: cloudsave-frontend
+    restart: unless-stopped
+    build: ./frontend
+    environment:
+      API: "http://cloudsave-backend:7000"
+    ports:
+      - "8080:8080"
+
+  mongo:
+    image: mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: cloudmanager
+      MONGO_INITDB_ROOT_PASSWORD: cloudsavepassword
+    volumes:
+      - ./db:/home/rinngell/Projects/blahaj-bay/playground/backend/db
+    attach: false
+
+volumes:
+  cloudsave-db:
+    driver: local
+    driver_opts:
+      type: bind
+      source: ./db
+      target: /home/rinngell/Projects/blahaj-bay/playground/backend/db
+  cloudsave-uploads:
+    driver: local
+    driver_opts:
+      type: bind
+      source: ./uploads
+      target: /home/rinngell/Projects/blahaj-bay/playground/backend/uploads

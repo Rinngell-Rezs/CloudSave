@@ -1,0 +1,52 @@
+
+.App-link {
+  color: #32c6ee !important;
+}
+
+.btn-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 30px !important;
+  text-align: center !important;
+  color: white !important;
+  line-height: 1.42857;
+  background-color: #FF5722 !important;
+  border-color: none !important;
+  border: solid !important;
+}
+
+.login-screen {
+  background-image: url("./assets/bg.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+*.nav-link::after,
+*.nav-link::before{
+  display: none !important;
+}
+
+.dropdown-menu,
+.accordion-button {
+  --bs-dropdown-font-size: unset;
+  background-color: transparent !important;
+}
+
+.dropdown-toggle{
+  align-content: center;
+}
+
+div[x-placement] {
+  background-color: white !important;
+  font-size: 1.2vh !important;
+  width: max-content;
+}
+
+.active {
+  color: #0d6efd;
+}
+
+.border-round {
+    border-radius: 10px !important;
+    border-color: #dee2e6;
+}

@@ -1,0 +1,1 @@
+export { HardwareDetails } from "./hardwaredetails/hardwaredetails";

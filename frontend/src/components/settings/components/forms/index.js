@@ -1,0 +1,10 @@
+export { Devices } from "./devices/devices";
+export { Faq } from "./faq/faq";
+export { General } from "./general/general";
+export { Hardware } from "./hardware/hardware";
+export { Levels } from "./levels/levels";
+export { Locations } from "./locations/locations";
+export { Profile } from "./profile/profile";
+export { Suscription } from "./suscription/suscription";
+export { Users } from "./users/users";
+export { Chat } from "./chat/chat";
