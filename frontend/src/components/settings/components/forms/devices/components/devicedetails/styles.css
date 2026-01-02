@@ -1,0 +1,37 @@
+
+
+.SliderRoot {
+	position: relative;
+	display: flex;
+	align-items: center;
+	user-select: none;
+	touch-action: none;
+	width: 100%;
+}
+
+.SliderTrack {
+	background-color: #0000002b;
+	position: relative;
+	flex-grow: 1;
+	border-radius: 9999px;
+	height: 3px;
+}
+
+.SliderRange {
+	position: absolute;
+	background-color: #0000008b;
+	border-radius: 9999px;
+	height: 100%;
+}
+
+.SliderThumb {
+	display: block;
+	width: 1vw;
+    aspect-ratio: 1/1;
+	background-color: white;
+	box-shadow: 0 2px 10px black;
+	border-radius: 10px;
+    outline: none;
+}
+
+
